@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР9. Закрашенная 3D-модель с Z-буфером</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>ЛР9. Программный рендерер с Z-буфером</h1>
+
+  <div class="layout">
+    <div class="left">
+      <canvas id="canvas" width="720" height="520"></canvas>
+
+      <div class="controls">
+        <label>Модель:
+          <select id="model">
+            <option value="cube">Куб</option>
+            <option value="box">Параллелепипед</option>
+            <option value="pyramid">Пирамида</option>
+          </select>
+        </label>
+
+        <label>Режим:
+          <select id="mode">
+            <option value="filled">Закрашенная</option>
+            <option value="wire">Каркас</option>
+          </select>
+        </label>
+
+        <label>Проекция:
+          <select id="proj">
+            <option value="persp">Перспективная</option>
+            <option value="ortho">Ортографическая</option>
+          </select>
+        </label>
+
+        <label>Угол X, °: <input id="rx" type="number" value="25" step="1"></label>
+        <label>Угол Y, °: <input id="ry" type="number" value="35" step="1"></label>
+        <label>Угол Z, °: <input id="rz" type="number" value="0" step="1"></label>
+
+        <label>Масштаб: <input id="scale" type="number" value="1" step="0.1" min="0.1"></label>
+        <label>Расстояние tz: <input id="tz" type="number" value="6" step="0.5" min="1"></label>
+
+        <label>Фокус f (перспектива): <input id="focal" type="number" value="300" step="10" min="10"></label>
+        <label>Масштаб орто: <input id="orthoScale" type="number" value="120" step="10" min="1"></label>
+
+        <label>Цвет грани A: <input id="colorA" type="color" value="#1a5fb4"></label>
+        <label>Цвет грани B: <input id="colorB" type="color" value="#e01b24"></label>
+
+        <label class="check">
+          <input id="cull" type="checkbox"> Отсечение обратных граней
+        </label>
+
+        <div class="buttons">
+          <button id="play"> Вращение</button>
+          <button id="reset"> Сброс</button>
+        </div>
+      </div>
+
+      <h2>Диагностика</h2>
+      <div id="stats" class="stats"></div>
+
+      <h2>Перекрывающиеся треугольники (тест Z-буфера)</h2>
+      <div class="controls">
+        <label>Порядок:
+          <select id="order">
+            <option value="ab">A (z=3) -> B (z=6)</option>
+            <option value="ba">B (z=6) -> A (z=3)</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">Красный треугольник ближе (z = 3), синий дальше (z = 6).
+      При любом порядке видимый цвет не должен меняться.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

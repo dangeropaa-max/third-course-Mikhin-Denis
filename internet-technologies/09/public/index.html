@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои книги</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Мои книги</h1>
+        <p class="subtitle">Поиск, фильтрация, сортировка, пагинация и транзакции</p>
+    </header>
+
+    <main class="container">
+
+        <section class="form-section">
+            <h2>Добавить книгу</h2>
+            <form id="book-form" novalidate>
+                <label class="field">
+                    <span>Название</span>
+                    <input type="text" id="title-input" placeholder="Например: Мастер и Маргарита" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Автор</span>
+                    <input type="text" id="author-input" placeholder="Например: Булгаков" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Год</span>
+                    <input type="number" id="year-input" placeholder="1967">
+                </label>
+                <label class="field">
+                    <span>Количество</span>
+                    <input type="number" id="quantity-input" placeholder="5" min="0">
+                </label>
+                <p id="form-error" class="form-error"></p>
+                <button type="submit" class="btn btn-primary">Добавить</button>
+            </form>
+        </section>
+
+        <section class="form-section">
+            <h2>Выдать книгу</h2>
+            <form id="issue-form" class="issue-form" novalidate>
+                <label class="field">
+                    <span>Книга</span>
+                    <select id="issue-book-id"></select>
+                </label>
+                <label class="field">
+                    <span>Читатель</span>
+                    <input type="text" id="reader-name-input" placeholder="Иван Иванов" autocomplete="off">
+                </label>
+                <p id="issue-error" class="form-error"></p>
+                <button type="submit" class="btn btn-primary">Выдать</button>
+            </form>
+        </section>
+
+        <section class="filters">
+            <input type="search" id="search-input" placeholder="Поиск по названию...">
+
+            <select id="available-filter">
+                <option value="">Все</option>
+                <option value="true">Доступные</option>
+                <option value="false">Недоступные</option>
+            </select>
+
+            <select id="sort-select">
+                <option value="id">По ID</option>
+                <option value="title">По названию</option>
+                <option value="year">По году</option>
+                <option value="author">По автору</option>
+            </select>
+
+            <select id="order-select">
+                <option value="asc">По возрастанию</option>
+                <option value="desc">По убыванию</option>
+            </select>
+
+            <select id="limit-select">
+                <option value="5">5 на странице</option>
+                <option value="10" selected>10 на странице</option>
+                <option value="20">20 на странице</option>
+            </select>
+        </section>
+
+        <section class="controls">
+            <button id="reload-btn" class="btn btn-secondary">Обновить список</button>
+            <button id="test-rollback-btn" class="btn btn-danger">Сымитировать сбой</button>
+            <span id="status" class="status"></span>
+        </section>
+
+        <section id="books-list" class="books-list"></section>
+
+        <section class="pagination">
+            <button id="prev-btn" type="button" class="btn btn-secondary">← Назад</button>
+            <span id="page-info"></span>
+            <button id="next-btn" type="button" class="btn btn-secondary">Вперёд →</button>
+        </section>
+
+        <section class="form-section" style="margin-top: 40px;">
+            <h2>Журнал выдач</h2>
+            <ul id="loans-list" class="loans-list"></ul>
+        </section>
+
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
