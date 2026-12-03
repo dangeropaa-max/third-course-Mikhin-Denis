@@ -330,7 +330,7 @@ testRollbackBtn.addEventListener('click', async () => {
     } catch (error) {
         statusEl.className = 'status error';
         statusEl.textContent = 'Имитация сбоя: ' + error.message;
-        await loadBooks();
+       // await loadBooks();
     }
 });
 
